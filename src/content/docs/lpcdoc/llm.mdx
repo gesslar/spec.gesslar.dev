@@ -446,6 +446,9 @@ Syntax: {@link reference}
 - closure - Closure value (callable reference)
 - symbol - Quoted identifier for use with lambda closures
 - lwobject - Lightweight object
+- coroutine - Result of calling an async function; takes no payload type
+  (unlike FluffOS's promise). @returns on an async function documents its
+  declared return type.
 - bytes - Byte sequence for raw binary data
 - struct - Structured data type
 - status - Historical alias for int

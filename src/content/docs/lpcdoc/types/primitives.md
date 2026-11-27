@@ -388,6 +388,44 @@ mixed next_value(lwobject iter) {
 }
 ```
 
+## Coroutine (`coroutine`) <span class="pill pill--ldmud">LDMud</span>
+
+A suspended LDMud coroutine (LDMud 3.6.5 and later). Calling an `async`
+function gives a `coroutine`, whether the call is direct or goes through
+`call_other`. An `async` inline closure is also a `coroutine`.
+
+Unlike FluffOS's [`promise`](#promise-promise-fluffos), `coroutine` takes no
+payload type. The values passed through `await()`, `yield()`, and
+`call_coroutine()` aren't typed by the coroutine, and neither are the values a
+`foreach` over a coroutine produces.
+
+### Annotation Usage
+
+```lpc
+/**
+ * @param {coroutine} worker - A coroutine to resume.
+ * @returns {mixed} The value the coroutine yields or returns next.
+ */
+mixed resume(coroutine worker) {
+  return call_coroutine(worker);
+}
+```
+
+### Documenting `async` functions
+
+An `async` function's `@returns` documents its declared return type, the type
+its `return` statements are checked against. Callers get a `coroutine`
+regardless.
+
+```lpc
+/**
+ * @returns {int} The number of records saved.
+ */
+async int save_all() {
+  // ...
+}
+```
+
 ## Bytes (`bytes`) <span class="pill pill--ldmud">LDMud</span>
 
 A byte sequence type for handling raw binary data in LDMud. Similar in purpose

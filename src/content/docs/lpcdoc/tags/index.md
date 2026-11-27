@@ -121,6 +121,12 @@ definition, or the other way round. If the declaration being read has no
 is present is never replaced by one from elsewhere. Overloads, which are
 several prototypes with no body, never borrow each other's `@returns`.
 
+When both the prototype and the definition are documented, the function still
+has one doc: the definition's. Hover and signature help show the definition's
+description, tags, and parameter types. The prototype's doc is used only when
+the definition has none. Signature help shows the pair as a single signature,
+not as two overloads.
+
 ```lpc
 // player.h
 /**
@@ -407,6 +413,30 @@ giving you full IntelliSense when referencing those types:
  */
 ```
 
+### Standalone blocks
+
+A `@typedef` or [`@callback`](#callback) block describes a type, not the
+declaration that happens to follow it. The type is still defined, but the
+block does not become that declaration's doc. Give the declaration its own doc
+comment:
+
+```lpc
+/**
+ * @typedef {string | function} CommandAction
+ */
+
+/**
+ * Registers a verb.
+ *
+ * @param {string} verb - The verb.
+ * @param {CommandAction} action - What to do.
+ */
+void add_command(string verb, mixed action);
+```
+
+A block that also has its own `@param` or `@returns` tags is the exception. It
+is read as the next declaration's doc as well as defining the type.
+
 ## `@callback`
 
 Documents a function that is passed as an argument to another function. Use
@@ -504,6 +534,10 @@ purpose.
  * and treasure hoarding behavior.
  */
 ```
+
+A `@file` block documents the file, not the declaration below it. It never
+becomes that declaration's doc, even when it sits directly above a function or
+prototype. A block with `@fileoverview` or `@overview` is treated the same way.
 
 ## `@see`
 
