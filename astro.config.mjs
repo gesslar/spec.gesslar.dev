@@ -1,13 +1,13 @@
 import { defineConfig } from 'astro/config'
 import starlight from '@astrojs/starlight'
 import lpmlGrammar from '@gesslar/lpml-language-tmgrammar-hl'
-import lpcGrammar from '@gesslar/lpc-language-tmgrammar-hl'
+import lpcGrammar, { lpcdocGrammar } from '@gesslar/lpc-language-tmgrammar-hl'
 
 export default defineConfig({
   site: 'https://spec.gesslar.dev',
   markdown: {
     shikiConfig: {
-      langs: [{ ...lpmlGrammar, name: 'lpml' }, { ...lpcGrammar, name: 'lpc' }],
+      langs: [{ ...lpmlGrammar, name: 'lpml' }, lpcGrammar, lpcdocGrammar],
     },
   },
   integrations: [
