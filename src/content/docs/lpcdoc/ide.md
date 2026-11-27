@@ -11,7 +11,12 @@ integration with code editors.
 
 The VS Code extension [LPC Language Services](https://marketplace.visualstudio.com/items?itemName=jlchmura.lpc)
 provides rich language support for LPC, including integration with LPCDoc
-comments.
+comments. For VSCodium, Cursor, Windsurf, and other editors that use Open VSX,
+install it from [Open VSX](https://open-vsx.org/extension/jlchmura/lpc).
+
+The compiler behind the extension is also published on npm as
+[`@lpc-lang/core`](https://www.npmjs.com/package/@lpc-lang/core), for tools
+that want to parse or check LPC outside the editor.
 
 ### Features
 
@@ -152,7 +157,8 @@ Overrides the object type of `this_object()`:
 To fully utilize LPCDoc in your IDE, refer to the [documentation](https://github.com/jlchmura/lpc-language-server)
 for the LPC Language Services extension. In general, you'll need to:
 
-1. Install the extension from the VS Code Marketplace
+1. Install the extension from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=jlchmura.lpc)
+   or [Open VSX](https://open-vsx.org/extension/jlchmura/lpc)
 2. Create an `lpc-config.json` file in your workspace root
 3. Configure include paths and other settings
 4. Enable diagnostics to benefit from type checking
