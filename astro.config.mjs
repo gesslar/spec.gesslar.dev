@@ -30,15 +30,15 @@ export default defineConfig({
       sidebar: [
         {
           label: 'LPML',
-          autogenerate: { directory: 'lpml' },
+          items: [{autogenerate: { directory: 'lpml' }}],
         },
         {
           label: 'LPCDoc',
-          autogenerate: { directory: 'lpcdoc' },
+          items: [{autogenerate: { directory: 'lpcdoc' }}],
         },
         {
           label: 'STUPID',
-          autogenerate: { directory: 'stupid' },
+          items: [{autogenerate: { directory: 'stupid' }}],
         },
       ],
     }),
